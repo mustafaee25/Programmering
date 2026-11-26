@@ -8,6 +8,14 @@
 </head>
 <body>
   <script src="http://koda.nu/simple.js">
+    
+var zombie = []
+
+for(var i = 0; i < 100; i++) {
+    zombie.push("Zombie")
+}
+
+
       var player = {
     x: 100,
     y: 300,
@@ -15,34 +23,60 @@
     color: "blue",
     speed: 4
 };
+
+// 1. Zombies kan INTE vara egna objekt 
+
+// x Skapa x antal zombies med loopar
+
+// 2. Skapa en tom array (kap. 4)
+// 3. Loopa antalet zombies och fylla arrayen med objekt
+// 4. I update():
+// Loopa arrayes längd för att skapa varje zombie
+
+
+
 function update() {
-  
+   clearScreen();
+  text(20, 30, 24, "Zombiespelet", "black");
      fill("green")
-circle (100, 300, 20, "blue")
+// circle (100, 300, 20, "blue")
  rectangle (0, totalHeight/3, totalWidth , 400, "black")
  rectangle (750, 0, 400, 300,  "black")
  
     circle(player.x, player.y, player.size, player.color);
 
+    if (zombie1.x < player.x) {
+    zombie1.x = zombie1.x + zombie1.speed;
+    }
+
+    if (zombie1.x < player.x){
+    zombie1.x = zombie1.x + zombie1.speed; 
+    }
+
+    if (zombie1.x < player.x) {
+    zombie1.y = zombie1
+      }
+     
+if (keyboard.a) { 
+      player.x = player.x - player.speed;
+     }
     
-    if (keyIsDown("LEFT")) {
-        player.x -= player.speed;
+      if (keyboard.d){
+      player.x = player.x + player.speed;
     }
 
-    if (keyIsDown("RIGHT")) {
-        player.x += player.speed;
+    if (keyboard.w) {
+        player.y = player.y - player.speed;
     }
 
-    if (keyIsDown("UP")) {
-        player.y -= player.speed;
+    if (keyboard.s) {
+        player.y = player.y  + player.speed;
     }
 
-    if (keyIsDown("DOWN")) {
-        player.y += player.speed;
-    }
 }
 
-jkhkkgvjgfufckutfjhflk fhej
+
+
   </script>
 </body>
 </html>
