@@ -9,14 +9,9 @@
 <body>
   <script src="http://koda.nu/simple.js">
     
-var zombie = []
+var zombie = [];
 
-for(var i = 0; i < 100; i++) {
-    zombie.push("Zombie")
-}
-
-
-      var player = {
+  var player = {
     x: 100,
     y: 300,
     size: 20,
@@ -24,6 +19,19 @@ for(var i = 0; i < 100; i++) {
     speed: 4
 };
 
+for(var i = 0; i < 100; i++) {
+    zombie.push({ 
+      x: Math.random() * totalWidth,
+      y: Math.random() * totalHeight,
+      size: 20, 
+      speed: 1,
+      color:"red"
+      }); 
+}
+
+console.log(zombie);
+
+   
 // 1. Zombies kan INTE vara egna objekt 
 
 // x Skapa x antal zombies med loopar
@@ -42,20 +50,25 @@ function update() {
 // circle (100, 300, 20, "blue")
  rectangle (0, totalHeight/3, totalWidth , 400, "black")
  rectangle (750, 0, 400, 300,  "black")
- 
+
     circle(player.x, player.y, player.size, player.color);
+for (var i = 0; i < zombie.length; i++) {
 
-    if (zombie1.x < player.x) {
-    zombie1.x = zombie1.x + zombie1.speed;
+    circle(
+
+        zombie[i].x,
+        zombie[i].y,
+        zombie[i].size,
+        zombie[i].color
+        
+    );
+
+    if (zombie[i].x < player.x) {
+        zombie[i].x = zombie[i].x + zombie[i].speed;
     }
-
-    if (zombie1.x < player.x){
-    zombie1.x = zombie1.x + zombie1.speed; 
-    }
-
-    if (zombie1.x < player.x) {
-    zombie1.y = zombie1
+   
       }
+
      
 if (keyboard.a) { 
       player.x = player.x - player.speed;
