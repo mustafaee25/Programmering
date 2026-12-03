@@ -8,10 +8,9 @@
 </head>
 <body>
   <script src="http://koda.nu/simple.js">
-    
-var zombie = [];
 
-  var player = {
+
+var player = {
     x: 100,
     y: 300,
     size: 20,
@@ -19,55 +18,82 @@ var zombie = [];
     speed: 4
 };
 
-for(var i = 0; i < 100; i++) {
+    
+var zombie = [];
+
+for (var i = 0; i < 100; i ++) {
+
+ 
+  //);
+
+    var x = random(totalWidth)
+    var y = random(totalHeight)
+
+
+    while(y >= (totalHeight / 3) && y < ( totalHeight / 3 + 400)) {
+      y = random(totalHeight)
+
+    }
+
+  
+
+   while(x >= 750 && x < 1150 && y >= 0 && y < 300) {
+    x = random(totalWidth)
+    y = random(totalHeight)
+   }
+  //  while(x >= (totalWidth / 3) && x < ( totalWidth / 3 + 600)) {
+  //   x = random(totalWidth)
+  //  }
+
     zombie.push({ 
-      x: Math.random() * totalWidth,
-      y: Math.random() * totalHeight,
+      x: x,
+      y: y,
       size: 20, 
       speed: 1,
       color:"red"
       }); 
+
+
+
 }
 
-console.log(zombie);
+// console.log(zombie);
+
+
 
    
-// 1. Zombies kan INTE vara egna objekt 
-
-// x Skapa x antal zombies med loopar
-
-// 2. Skapa en tom array (kap. 4)
-// 3. Loopa antalet zombies och fylla arrayen med objekt
-// 4. I update():
-// Loopa arrayes längd för att skapa varje zombie
+// 1. Båda vägarna måste skapas med objekt och objektens egenskaper 
+// 2. Zombies skapande, som nu har random, måste anpassas så att dom INTE kan vara på vägens x och y gånger bredd och höjd 
 
 
 
 function update() {
-   clearScreen();
+  clearScreen();
   text(20, 30, 24, "Zombiespelet", "black");
-     fill("green")
-// circle (100, 300, 20, "blue")
- rectangle (0, totalHeight/3, totalWidth , 400, "black")
- rectangle (750, 0, 400, 300,  "black")
+  fill("green")
+  // circle (100, 300, 20, "blue")
+  rectangle (0, totalHeight / 3, totalWidth , 400, "blue") // Väg 1
+  rectangle (750, 0, 400, 300,  "black") // Väg 2
 
-    circle(player.x, player.y, player.size, player.color);
-for (var i = 0; i < zombie.length; i++) {
+  circle(player.x, player.y, player.size, player.color);
+
+    
+  for (var i = 0; i < zombie.length; i++) {
 
     circle(
 
-        zombie[i].x,
-        zombie[i].y,
-        zombie[i].size,
-        zombie[i].color
-        
+    zombie[i].x,
+    zombie[i].y,
+    zombie[i].size,
+    zombie[i].color
+
     );
 
-    if (zombie[i].x < player.x) {
-        zombie[i].x = zombie[i].x + zombie[i].speed;
-    }
-   
-      }
+    // if (zombie[i].x < player.x) {
+    //   zombie[i].x = zombie[i].x + zombie[i].speed;
+    // }
+
+  }
 
      
 if (keyboard.a) { 
@@ -92,4 +118,4 @@ if (keyboard.a) {
 
   </script>
 </body>
-</html>
+</html> 
