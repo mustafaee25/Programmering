@@ -39,11 +39,8 @@ for (var i = 0; i < 100; i ++) {
 
    while(x >= 750 && x < 1150 && y >= 0 && y < 300) {
     x = random(totalWidth)
-    y = random(totalHeight)
    }
-  //  while(x >= (totalWidth / 3) && x < ( totalWidth / 3 + 600)) {
-  //   x = random(totalWidth)
-  //  }
+  
 
     zombie.push({ 
       x: x,
@@ -72,13 +69,25 @@ function update() {
   text(20, 30, 24, "Zombiespelet", "black");
   fill("green")
   // circle (100, 300, 20, "blue")
-  rectangle (0, totalHeight / 3, totalWidth , 400, "blue") // Väg 1
+  rectangle (0, totalHeight / 3, totalWidth , 400, "black") // Väg 1
   rectangle (750, 0, 400, 300,  "black") // Väg 2
 
   circle(player.x, player.y, player.size, player.color);
 
     
   for (var i = 0; i < zombie.length; i++) {
+
+    var dx = player.x - zombie[i].x;
+    var dy = player.y - zombie[i].y;
+
+
+    var distance = (dx * dx + dy * dy)** 0.5;
+
+    if (distance > 0) {  
+      zombie[i].x += dy / distance * zombie[i].speed;
+      zombie[i].y += dy / distance * zombie[i].speed;
+
+    }
 
     circle(
 
@@ -89,9 +98,9 @@ function update() {
 
     );
 
-    // if (zombie[i].x < player.x) {
-    //   zombie[i].x = zombie[i].x + zombie[i].speed;
-    // }
+    if (zombie[i].x < player.x) {
+      zombie[i].x = zombie[i].x + zombie[i].speed;
+    }
 
   }
 
