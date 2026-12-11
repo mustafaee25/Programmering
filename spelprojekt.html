@@ -10,26 +10,25 @@
   <script src="http://koda.nu/simple.js">
 
 var player = {
-    x: 100,
+    x: 850,
     y: 500,
     size: 20,
     color: "blue",
-    speed: 4
+    speed: 15
 };
  
-
+  var previousX = 850;
+  var previousY = 500;
+  var stillFrames = 0;
   var gameOver = false;
   var life = 3;
   var lifeLost = false;
- 
+  var score = 0;
   var collision = false;
 
   var zombie = [];
 
 for (var i = 0; i < 100; i ++) {
-
- 
-  //);
 
     var x = random(totalWidth)
     var y = random(totalHeight)
@@ -45,7 +44,7 @@ for (var i = 0; i < 100; i ++) {
    while(x >= 750 && x < 1150 && y >= 0 && y < 300) {
     x = random(totalWidth)
    }
-  
+ 
 
     zombie.push({ 
       x: x,
@@ -53,131 +52,223 @@ for (var i = 0; i < 100; i ++) {
       startX: x,
       startY: y,
       size: 20, 
-      speed: 1,
+      speed: 15,
       color:"red"
       }); 
 
 
+ 
 
 }
 
-// console.log(zombie);
 
+var car = {
+  x:0,
+  y: totalHeight / 3 + 200,
+  size: 20,
+  speed: 25,
+  color:"yellow"
+};
 
+var car2 = {
+    x: 950,
+    y: 0,
+    size: 20,
+    speed: 20,
+    color: "orange"
+};
+var car3 = {
+  x:0,
+  y: totalHeight / 3 + 100,
+  size: 20,
+  speed: 20,
+  color:"white"
 
-   
-// 1. Båda vägarna måste skapas med objekt och objektens egenskaper 
-// 2. Zombies skapande, som nu har random, måste anpassas så att dom INTE kan vara på vägens x och y gånger bredd och höjd 
+};
 
-text(20, 40, 30, "life:" + life, "White");
+var car4 = {
+    x: 830,
+    y: 0,
+    size: 20,
+    speed: 20,
+    color: "gray"
+};
 
-function update() { 
+function update() {  
   clearScreen();
-text(20, 40, 30, "life:" + life, "White");
+
+if (player.x == previousX && player.y == previousY) {
+    stillFrames = stillFrames + 1;
+} else {
+    stillFrames = 0;
+}
+
+previousX = player.x;
+previousY = player.y;
+
+
+  if (gameOver == false) {
+    score = score + 1;
+  }
+
+  collision = false;
+
    fill("green")
 
  
   rectangle (0, totalHeight / 3, totalWidth , 400, "black") // Väg 1
   rectangle (750, 0, 400, 300,  "black") // Väg 2
 
-  circle(player.x, player.y, player.size, player.color);
+car.x = car.x + car.speed;
 
+if (car.x > totalWidth + car.size) {
+    car.x = 0;
+}
+circle(car.x, car.y, car.size, car.color);
+
+
+if (car2.y < totalHeight / 4+ 400) {
+    car2.y = car2.y + car2.speed;
+} else {
+    car2.x = car2.x - car2.speed;
+}
+if (car2.x < 0 - car2.size) { 
+  car2.x = 950;
+  car2.y = 0;
+}
+circle(car2.x, car2.y, car2.size, car2.color);
+
+
+car3.x = car3.x + car3.speed;
+
+if (car3.x > totalWidth + car3.size) {
+    car3.x = 0;
+}
+circle(car3.x, car3.y, car3.size, car3.color);
+
+
+if (car4.y < totalHeight / 4+ 100) {
+    car4.y = car4.y + car4.speed;
+} else {
+    car4.x = car4.x - car4.speed;
+}
+if (car4.x < 0 - car4.size) { 
+  car4.x = 780;
+  car4.y = 0;
+}
+circle(car4.x, car4.y, car4.size, car4.color);
+
+
+
+circle(player.x, player.y, player.size, player.color);
+ 
+  if (distance(player,car) < player.size + car.size) { 
+    collision = true;
+  }
+
+  if (distance(player,car2) < player.size + car2.size) { 
+    collision = true;
+  }
+
+  if (distance(player,car3) < player.size + car3.size) { 
+    collision = true;
+  }
+
+  if (distance(player,car4) < player.size + car4.size) { 
+    collision = true;
+  }
     
-  for (var i = 0; i < zombie.length; i++) {
+for (var i = 0; i < zombie.length; i++) {
 
     var dx = player.x - zombie[i].x;
     var dy = player.y - zombie[i].y;
+    var avstand = (dx * dx + dy * dy) ** 0.5;
 
+    if (gameOver == false && stillFrames < 150) {
 
-    var avstand = (dx * dx + dy * dy)** 0.5;
+        if (
+            player.y < totalHeight / 3 &&
+            zombie[i].y < totalHeight / 3 &&
+            player.x < 750 &&
+            zombie[i].x < 750
+        ) {
+            if (avstand > 0) {
+                zombie[i].x += dx / avstand * zombie[i].speed;
+                zombie[i].y += dy / avstand * zombie[i].speed;
+            }
+        }
 
-if (gameOver == false ) { 
-    if ( 
-      player.y <totalHeight / 3 &&
-      zombie[i].y < totalHeight / 3 &&
-      player.x < 750 &&
-      zombie[i].x < 750
+        if (
+            player.y < totalHeight / 3 &&
+            zombie[i].y < totalHeight / 3 &&
+            player.x > 1150 &&
+            zombie[i].x > 1150
+        ) {
+            if (avstand > 0) {
+                zombie[i].x += dx / avstand * zombie[i].speed;
+                zombie[i].y += dy / avstand * zombie[i].speed;
+            }
+        }
 
-    ) {  
-        if (avstand > 0) {  
-             zombie[i].x += dx / avstand * zombie[i].speed;
-             zombie[i].y += dy / avstand * zombie[i].speed;
-         }
-    }
-     if (gameOver ==true) { 
-  text(600, 400, 50, "GAME OVER","red");
-  }
- }
-   
-
-    if (
-      player.y < totalHeight / 3 &&
-      zombie[i].y < totalHeight / 3 &&
-      player.x > 1150 &&
-      zombie[i].x > 1150
-
-    ) { 
-        if (avstand > 0) { 
-          zombie[i].x += dx / avstand * zombie[i].speed;
-          zombie[i].y += dy / avstand * zombie[i].speed;
+        if (
+            player.y >= totalHeight / 3 + 400 &&
+            zombie[i].y >= totalHeight / 3 + 400
+        ) {
+            if (avstand > 0) {
+                zombie[i].x += dx / avstand * zombie[i].speed;
+                zombie[i].y += dy / avstand * zombie[i].speed;
+            }
         }
     }
-  
 
-  
-    if (
-      player.y >= totalHeight / 3 + 400 &&
-      zombie[i].y >= totalHeight / 3 + 400
-
-    ){
-
-      if ( avstand > 0) {  
-             zombie[i].x += dx / avstand * zombie[i].speed;
-             zombie[i].y += dy / avstand * zombie[i].speed;
-    }
-  
-  }
-  
-    if ( distance(player, zombie[i]) < player.size + zombie[i].size) {
-      collision = true;
-      (lifeLost == false)
-      life = life - 1;
-      lifeLost = true;
-
-      if (life >0) {
-
-        player.x = 100;
-        player.y = 500;
-
-        for ( var j = 0; j < zombie.length; j++) {
-          zombie[j].x = zombie[j].startX;
-          zombie[j].y = zombie[j].startY;
+    if (gameOver == false && stillFrames >= 150) {
+        if (avstand > 0) {
+            zombie[i].x += dx / avstand * zombie[i].speed;
+            zombie[i].y += dy / avstand * zombie[i].speed;
         }
-      } else {
-      gameOver = true;
-      }
-     }
-     
     }
 
+    if (distance(player, zombie[i]) < player.size + zombie[i].size) {
+        collision = true;
+    }
 
     circle(
-
-    zombie[i].x,
-    zombie[i].y,
-    zombie[i].size,
-    zombie[i].color
-
+        zombie[i].x,
+        zombie[i].y,
+        zombie[i].size,
+        zombie[i].color
     );
+}
+     
+  if (collision == true && lifeLost == false) {
+    life = life - 1;
+    lifeLost = true;
 
+
+    if (life > 0) {
+        player.x = 850;
+        player.y = 500;
+
+        for (var j = 0; j < zombie.length; j++) {
+            zombie[j].x = zombie[j].startX;
+            zombie[j].y = zombie[j].startY;
+        }
+    } else {
+        gameOver = true;
+    }
+    
+}
+  
+   if (collision == false) {
+     lifeLost =false;
+     }
+
+      if (gameOver == true) { 
+  text(600, 400, 50, "GAME OVER","red");
   }
 
-  if (gameOver == false ) {
-    
-   if (collision == false) {
-    lifeLost =false;
-     }
-if (keyboard.a) { 
+  if (gameOver == false ) {     
+      if (keyboard.a) { 
       player.x = player.x - player.speed;
      }
     
@@ -191,13 +282,39 @@ if (keyboard.a) {
 
     if (keyboard.s) {
         player.y = player.y  + player.speed;
+
          }
     }
+    if (player.x < player.size) { 
+      player.x = player.size;
 
+    }
+
+    if (player.x > totalWidth - player.size) {
+        player.x = totalWidth - player.size;
+
+    }
+    if (player.y < player.size) {
+        player.y = player.size;
+
+    }
+    if (player.y > totalHeight - player.size) {
+      player.y = totalHeight - player.size;
+    }
+  text(20, 40, 30, "lives :" + life, "White");
     
- 
- 
-
+  text(20, 80, 30, "Score: " + score, "white");
+   }
+  
   </script>
 </body>
 </html> 
+
+
+
+// ===== DOKUMENTERAD BUGG =====
+// Bugg: ( Zombierna kunde inte gå över vägarna för att nå spelaren.)
+// Felsort: (Logiskt fel.)
+// Så hittade jag den: (Jag testade spelet och såg att zombierna stannade vid vägarna och inte kunde komma fram till spelaren.)
+// Så löste jag den: ( Jag ändrade villkoren så att zombierna kan röra sig
+// över vägarna när spelaren har stått stilla i 5 sekunder.)
